@@ -168,7 +168,7 @@ content:
         border: weak
         title: PennCloud
         link: https://github.com/dingonewen/penncloud
-        link_text: Private Link
+        link_text: Email me for access to the private repo :)
         additional_links:
           - title: PennCloud Github
             icon: fas fa-cloud
@@ -176,11 +176,11 @@ content:
         quote: >
             Penn Engineering CIS 5050: Software Systems Final project
         description: |
-          - Built a C++ key-value store with a TCP-based protocol supporting reads, writes, and conditional updates as the storage layer for Mail and Drive
-          - Implemented a coordinator for tablet placement and primary lookup, with backend heartbeats for tracking node availability
-          - Built an HTTP load balancer with round-robin selection and periodic health checks to redirect requests to available frontend servers
-          - Designed Drive storage with nested folders, conditional writes for concurrent directory updates, and chunked file storage with streaming downloads
-          - Implemented an inbound SMTP server that receives messages from external mail clients and delivers them to local user inboxes
+          - Co-developed a distributed key-value store with tablet sharding, three-replica primary-based replication, write-ahead logging, checkpointing, and recovery.
+          - Integrated Mail and Drive services with coordinator-based primary lookup and an HTTP frontend tier using round-robin load balancing and health checks.
+          - Designed Drive storage with nested folders, atomic CPUT-based directory updates, 4 MiB file chunks, and streaming downloads.
+          - Implemented recoverable uploads using persistent upload records, renewable leases, and resumable cleanup that prevents delayed writes from restoring discarded data.
+          - Built inbound and outbound SMTP with DNS MX lookup, multi-recipient delivery, timeout handling, and explicit reporting of uncertain delivery outcomes.
 
       - layout: left
         border: weak
