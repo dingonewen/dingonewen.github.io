@@ -36,60 +36,60 @@ social_links:
 about_title: Generally Speaking
 about_profile_image: images/weixinphoto.jpg
 about_content: | # this will include new lines to allow paragraphs
-<p style="text-indent: 2em;">
-  I'm a <mark>builder who communicates</mark>. I write code for
-  <strong>distributed systems</strong>, <strong>agent harnesses</strong>,
-  and <strong>AI infrastructure</strong>, but I also know that the
-  best architecture diagram is worthless if nobody in the room
-  understands it. I'm a <mark>high-signal communicator</mark>:
-  brevity, precision, and the occasional well-timed joke to remind
-  everyone we're building software, not performing surgery.
-  I've been on both sides of the product demo, selling technical
-  solutions and building them. I've bridged gaps between engineers,
-  customers, business stakeholders, clinicians, and regulators,
-  and I genuinely enjoy the translation work most people find exhausting.
-</p>
+  <p style="text-indent: 2em;">
+    I'm a <mark>builder who communicates</mark>. I write code for
+    <strong>distributed systems</strong>, <strong>agent harnesses</strong>,
+    and <strong>AI infrastructure</strong>, but I also know that the
+    best architecture diagram is worthless if nobody in the room
+    understands it. I'm a <mark>high-signal communicator</mark>:
+    brevity, precision, and the occasional well-timed joke to remind
+    everyone we're building software, not performing surgery.
+    I've been on both sides of the product demo, selling technical
+    solutions and building them. I've bridged gaps between engineers,
+    customers, business stakeholders, clinicians, and regulators,
+    and I genuinely enjoy the translation work most people find exhausting.
+  </p>
 
-<p style="text-indent: 2em;">
-  My foundation is deliberately multi-disciplinary. I started in
-  <strong>physics</strong>, earned a <strong>BEng</strong> and
-  <strong>BS</strong> in <strong>food science &amp; engineering</strong>
-  at <strong>CAU</strong> and <strong>Cornell CALS</strong>, and spent
-  three years in life sciences operations managing global partnerships,
-  technical presales, and clinical research pipelines.
-  I've conducted customer discovery, delivered product demos,
-  coordinated POCs, negotiated international partnerships,
-  and helped launch a new market from scratch.
-  Thermodynamics, fluid mechanics, process control, regulatory
-  compliance, cross-functional coordination, and a surprising
-  amount of sales. None of it was software engineering, all of it
-  was training. Controlling volatile biological systems taught me
-  to think in systems, and managing stakeholders across continents
-  taught me to communicate with precision. Both skills transfer
-  directly to building deterministic software and shipping AI
-  products powered by non-deterministic models.
-</p>
+  <p style="text-indent: 2em;">
+    My foundation is deliberately multi-disciplinary. I started in
+    <strong>physics</strong>, earned a <strong>BEng</strong> and
+    <strong>BS</strong> in <strong>food science &amp; engineering</strong>
+    at <strong>CAU</strong> and <strong>Cornell CALS</strong>, and spent
+    three years in life sciences operations managing global partnerships,
+    technical presales, and clinical research pipelines.
+    I've conducted customer discovery, delivered product demos,
+    coordinated POCs, negotiated international partnerships,
+    and helped launch a new market from scratch.
+    Thermodynamics, fluid mechanics, process control, regulatory
+    compliance, cross-functional coordination, and a surprising
+    amount of sales. None of it was software engineering, all of it
+    was training. Controlling volatile biological systems taught me
+    to think in systems, and managing stakeholders across continents
+    taught me to communicate with precision. Both skills transfer
+    directly to building deterministic software and shipping AI
+    products powered by non-deterministic models.
+  </p>
 
-<p style="text-indent: 2em;">
-  Currently at <strong>Penn Engineering</strong>, I'm pursuing a
-  master's in computer science with coursework in machine learning
-  and distributed systems, while building agentic workflows,
-  MCP integrations, and LLM-powered applications.
-  I'm actively looking for <mark>opportunities starting in May 2027</mark>
-  in <strong>AI &amp; Software Engineering</strong>,
-  <strong>Forward Deployed Engineering</strong>,
-  <strong>Solutions Engineering</strong>,
-  <strong>Technical GTM</strong>, and
-  <strong>Technical Product &amp; Program Management</strong>,
-  especially roles where I can stay close to both the architecture
-  and the people using it. I also call myself a
-  <mark>Humor Retriever</mark>: loyal to the joke, always chasing
-  the laugh, and deeply committed to the belief that if you can't
-  explain a complex model with a smile, you don't understand it
-  well enough. If you want to talk hybrid search, RAG optimization,
-  system design, technical GTM, or why most meetings could have
-  been a well-structured email, my inbox is always open.
-</p>
+  <p style="text-indent: 2em;">
+    Currently at <strong>Penn Engineering</strong>, I'm pursuing a
+    master's in computer science with coursework in machine learning
+    and distributed systems, while building agentic workflows,
+    MCP integrations, and LLM-powered applications.
+    I'm actively looking for <mark>opportunities starting in May 2027</mark>
+    in <strong>AI &amp; Software Engineering</strong>,
+    <strong>Forward Deployed Engineering</strong>,
+    <strong>Solutions Engineering</strong>,
+    <strong>Technical GTM</strong>, and
+    <strong>Technical Product &amp; Program Management</strong>,
+    especially roles where I can stay close to both the architecture
+    and the people using it. I also call myself a
+    <mark>Humor Retriever</mark>: loyal to the joke, always chasing
+    the laugh, and deeply committed to the belief that if you can't
+    explain a complex model with a smile, you don't understand it
+    well enough. If you want to talk hybrid search, RAG optimization,
+    system design, technical GTM, or why most meetings could have
+    been a well-structured email, my inbox is always open.
+  </p>
 
 content:
 
@@ -211,21 +211,20 @@ content:
       - layout: left
         border: weak
         title: PennCloud
-        link: https://github.com/dingonewen/penncloud
+        link: https://github.com/dingonewen/penncloud-private
         link_text: Email me for access to the private repo :)
         additional_links:
           - title: PennCloud Github
             icon: fas fa-cloud
-            url: https://github.com/dingonewen/penncloud
+            url: https://github.com/dingonewen/penncloud-private
         quote: >
             Penn Engineering CIS 5050: Software Systems Final project
         description: |
-          - Co-developed a distributed key-value store with tablet sharding, three-replica primary-based replication, write-ahead logging, checkpointing, and recovery.
-          - Integrated Mail and Drive services with coordinator-based primary lookup and an HTTP frontend tier using round-robin load balancing and health checks.
-          - Designed Drive storage with nested folders, atomic CPUT-based directory updates, 4 MiB file chunks, and streaming downloads.
-          - Implemented recoverable uploads using persistent upload records, renewable leases, and resumable cleanup that prevents delayed writes from restoring discarded data.
-          - Built inbound and outbound SMTP with DNS MX lookup, multi-recipient delivery, timeout handling, and explicit reporting of uncertain delivery outcomes.
-
+          - Collaborated in a four-person team to build a C++ distributed platform with tablet sharding, three-replica primary-backup replication, WAL and checkpoint recovery, and HTTP load balancing.
+          - Implemented Mail and Drive services on the shared KV layer, including nested folders, atomic CPUT-based directory updates, and bounded retries with randomized backoff.
+          - Integrated streaming uploads and downloads for files up to 500 MiB using 4 MiB chunks, with persistent upload records, renewable leases, and resumable cleanup for interrupted transfers.
+          - Built inbound and outbound SMTP with MIME parsing, DNS MX lookup, multi-recipient delivery, server failover, and explicit reporting of partial and unconfirmed deliveries.
+ 
       - layout: left
         border: weak
         title: NeuroProxy
