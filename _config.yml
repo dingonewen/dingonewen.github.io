@@ -543,5 +543,8 @@ exclude : [
   "vendor/ruby/",
   "lib/",
   "scripts/",
+  "functions/",
+  "tests/",
+  "wrangler.toml",
   "docker-compose.yml",
   ]

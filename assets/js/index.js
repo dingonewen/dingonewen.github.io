@@ -176,6 +176,7 @@
   }
 
   function openMenu() {
+    if (typeof window.trackEvent === 'function') window.trackEvent('resume_open', 'printer');
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-label', 'Retract résumé options');
     options.removeAttribute('aria-hidden');

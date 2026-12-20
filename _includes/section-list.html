@@ -3,7 +3,7 @@
   {% if item.layout == 'three-col' %}
 
   {%- comment -%} Three-column layout: image | body text | title/details {%- endcomment -%}
-  <div class="row clearfix layout layout-three-col border-{{item.border | default: 'no'}}">
+  <div class="row clearfix layout layout-three-col border-{{item.border | default: 'no'}}"{% if include.section_title == 'Projects' %} data-analytics-project="{{ item.title | escape }}"{% endif %}>
 
     <div class="col-xs-12 col-sm-4 col-md-4 col-print-12 three-col-image">
       {%- if item.image -%}
@@ -39,7 +39,7 @@
   {% elsif item.layout == 'three-col-right' %}
 
   {%- comment -%} Three-column layout (right image): details | image | body {%- endcomment -%}
-  <div class="row clearfix layout layout-three-col layout-three-col-right border-{{item.border | default: 'no'}}">
+  <div class="row clearfix layout layout-three-col layout-three-col-right border-{{item.border | default: 'no'}}"{% if include.section_title == 'Projects' %} data-analytics-project="{{ item.title | escape }}"{% endif %}>
 
     <div class="col-xs-12 col-sm-4 col-md-4 col-print-12 three-col-details">
       <h4 id="{{ item.title | slugify }}">{% if include.section_title == 'Experience' or include.section_title == 'Projects' %}<span class="physics-heading" title="Drag to move; Shift + drag to select text">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h4>
@@ -80,7 +80,7 @@
   {% else %}
 
   {%- comment -%} Standard two-column layout {%- endcomment -%}
-  <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}">
+  <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}"{% if include.section_title == 'Projects' %} data-analytics-project="{{ item.title | escape }}"{% endif %}>
     <div class="col-xs-12 col-sm-4 col-md-3 col-print-12 details">
       {%- if item.image -%}
         <img src="{{ item.image | relative_url }}" alt="{{ item.title | strip_html }}" class="entry-image no-print" loading="lazy">

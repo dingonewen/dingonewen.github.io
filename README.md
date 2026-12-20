@@ -100,6 +100,57 @@ The existing `Gemfile` uses the `github-pages` gem. The container uses Ruby 3.3.
 
 ---
 
+## Privacy-friendly event analytics (Cloudflare Pages)
+
+The current GitHub Pages deployment serves static files only. The `/api/analytics` Pages Function in this repository runs **only when the site is deployed on Cloudflare Pages**. GitHub Pages and the existing Jekyll Docker preview continue to work, but do not record events. Moving the public domain or changing DNS is a separate deployment decision.
+
+The client sends only an allowed event name and a fixed category or project name using `sendBeacon`, with non-blocking `fetch` as a fallback. It honors Global Privacy Control and Do Not Track. The Function validates the event, target, request origin and body size; it does not read or store IP addresses, cookies, full URLs, referrers, or user identifiers. Cloudflare infrastructure may process request metadata independently of this application. Events are aggregate interactions, not unique visitors or confirmed downloads. The public endpoint accepts writes only; no public analytics query endpoint or API token is included. Counts can be affected by blockers, network failures, sampling or fabricated requests.
+
+Events: `resume_open` (`printer`); `resume_download` (`SDE`, `GTM`, `TPM`, including the avatar's GTM download); `project_click` (project link or image click, including floating project icons); `project_github` and `project_demo` (also recorded as `project_click`); `contact_click` (`linkedin`, `email`, `phone`). Project titles and recognized demo links are allowlisted in `functions/api/analytics.js` and `assets/js/analytics.js`; update those lists when adding or renaming projects. GitHub clicks include the project's existing GitHub links, including the private PennCloud repository. Demo clicks cover the configured demo links, not the Chrome Web Store listing or research publication links.
+
+### Cloudflare setup
+
+1. In Cloudflare **Workers & Pages**, create a **Pages** project connected to this repository. Select the production branch, use the Jekyll build command `bundle exec jekyll build`, and set the build output directory to `_site`. Choose a compatible Ruby version for the existing `github-pages` gem. Pages compiles the root `functions/` directory separately from the Jekyll output. See [Cloudflare's Jekyll guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-jekyll-site/).
+2. The included `wrangler.toml` declares the Pages output and an Analytics Engine binding named `ANALYTICS` for dataset `portfolio_events`. Set its `name` to the actual Pages project name. If an existing Pages project already has Wrangler configuration, reconcile or download its current configuration before adopting this file; do not overwrite existing bindings or environment settings. See [Pages Wrangler configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/).
+3. If you choose dashboard configuration instead, first opt out of Wrangler-file configuration by removing `wrangler.toml` from the Pages deployment, then use project → **Settings → Bindings → Add → Analytics engine**; variable name `ANALYTICS`, dataset `portfolio_events`. Configure the appropriate production/preview environments and redeploy. When the Wrangler file is used, it is the source of truth and those fields cannot be edited in the dashboard. See [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/).
+4. Verify the Pages preview first. Open the printer, click a résumé and project link, and confirm POST requests to `/api/analytics` return `204`. Analytics Engine creates the dataset on the first write. Only after verifying the Pages deployment should the custom domain be attached through Cloudflare if desired. The existing public site will not gain the Function merely by merging this code.
+5. Query data privately using the Analytics Engine SQL API and a Cloudflare API token with **Account → Account Analytics → Read**. Keep the token in a private server environment or secret manager, never in the repository or browser. See the [SQL API documentation](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/).
+
+The event Function and client can be tested without credentials using `node --test tests/analytics.test.mjs`. A live Analytics Engine binding cannot be used in local Pages development; the tests use an in-memory binding. Production writes and DNS configuration have not been performed by this repository.
+
+### Example Analytics Engine SQL
+
+In the account-scoped Analytics Engine SQL API, `blob1` is the event and `blob2` is the category or project name. Use `SUM(_sample_interval)` to account for sampled records. These queries use UTC dates and a 30-day window.
+
+```sql
+-- Daily engagement by event type (project destination clicks also count as project_click).
+SELECT toDate(timestamp) AS day, blob1 AS event, SUM(_sample_interval) AS interactions
+FROM portfolio_events
+WHERE timestamp >= NOW() - INTERVAL '30' DAY
+GROUP BY day, event
+ORDER BY day DESC, event;
+```
+
+```sql
+-- Résumé download clicks by category.
+SELECT blob2 AS category, SUM(_sample_interval) AS clicks
+FROM portfolio_events
+WHERE timestamp >= NOW() - INTERVAL '30' DAY AND blob1 = 'resume_download'
+GROUP BY category
+ORDER BY clicks DESC;
+```
+
+```sql
+-- Project popularity; filter to project_click to avoid double-counting destination events.
+SELECT blob2 AS project, SUM(_sample_interval) AS clicks
+FROM portfolio_events
+WHERE timestamp >= NOW() - INTERVAL '30' DAY AND blob1 = 'project_click'
+GROUP BY project
+ORDER BY clicks DESC;
+```
+
+---
+
 ## File Structure
 
 ```

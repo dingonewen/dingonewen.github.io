@@ -50,7 +50,7 @@
   {% for section in site.content %}{% if section.title == 'Projects' %}{% for item in section.content %}
     {% if item.title == 'PennCloud' or item.title == 'Sail' or item.title == 'Branch Barber' or item.title == 'MOSH Synapse' or item.title == 'NeuroProxy' or item.title == 'Vellum' %}
       {% assign project_link = item.additional_links | first %}
-      <a class="project-ball project-ball--{{ item.title | slugify }}" href="{{ project_link.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.title | escape }} on GitHub"><i class="{{ project_link.icon | escape }}" aria-hidden="true"></i><span class="project-ball__label">{{ item.title | escape }}</span></a>
+      <a class="project-ball project-ball--{{ item.title | slugify }}" data-analytics-project="{{ item.title | escape }}" href="{{ project_link.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.title | escape }} on GitHub"><i class="{{ project_link.icon | escape }}" aria-hidden="true"></i><span class="project-ball__label">{{ item.title | escape }}</span></a>
     {% endif %}
   {% endfor %}{% endif %}{% endfor %}
 </div>
