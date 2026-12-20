@@ -63,7 +63,7 @@
       {%- if item.quote_above_image and item.quote -%}<p class="quote three-col-quote">{{ item.quote }}</p>{%- endif -%}
       {%- if item.project_image -%}
         <a class="project-image-link no-print" href="{{ item.project_image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: {{ item.project_image_alt | default: item.title | escape }}">
-          <img class="entry-image project-image" src="{{ item.project_image | relative_url }}" alt="{{ item.project_image_alt | default: item.title | escape }}" loading="lazy">
+          <img class="entry-image project-image{% if item.project_image_size %} project-image--{{ item.project_image_size | escape }}{% endif %}" src="{{ item.project_image | relative_url }}" alt="{{ item.project_image_alt | default: item.title | escape }}" loading="lazy">
         </a>
       {%- elsif item.image -%}
         <img src="{{ item.image | relative_url }}" alt="{{ item.title | strip_html }}" class="entry-image no-print" loading="lazy">

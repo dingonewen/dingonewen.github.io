@@ -55,7 +55,7 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
       closeMenu();
       trigger.focus();
     }

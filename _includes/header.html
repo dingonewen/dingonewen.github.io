@@ -7,6 +7,18 @@
         <span class="status-dot"></span>
         Actively Seeking May 2027 New Grad Roles
       </span>
+      <div class="resume-menu no-print">
+        <button class="resume-trigger" type="button" aria-expanded="false" aria-controls="resume-options">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          <span class="resume-label">Download Resume</span>
+          <span class="resume-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="resume-options" id="resume-options" hidden>
+          <a href="{{ site.resume_sde_url | relative_url }}" download>Software Engineering</a>
+          <a href="{{ site.resume_gtm_url | relative_url }}" download>Technical GTM</a>
+          <a href="{{ site.resume_tpm_url | relative_url }}" download>Technical Product / Program</a>
+        </div>
+      </div>
     </div>
     <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 header-right">
       <ul class="icons no-print">

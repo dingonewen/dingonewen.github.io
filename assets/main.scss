@@ -624,6 +624,17 @@ table th {
   transform: scale(1.5);
 }
 
+.layout-three-col-right .three-col-image .project-image--compact {
+  width: 90%;
+  max-height: 540px;
+  margin: 0 auto;
+}
+
+.layout-three-col-right .three-col-image .project-image--compact:hover,
+.section--projects .layout-three-col-right .three-col-image .entry-image:not(.project-image):hover {
+  transform: scale(1.8);
+}
+
 .project-image-link:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; }
 
 .section--projects .layout-three-col .three-col-body li { font-size: 1.4rem; }
@@ -655,6 +666,7 @@ table th {
   .section--projects .layout-three-col-right .three-col-image,
   .section--projects .layout-three-col-right .three-col-body { max-width: 100%; }
   .section--projects .layout-three-col-right .three-col-image .project-image { max-height: 420px; }
+  .section--projects .layout-three-col-right .three-col-image .project-image--compact { max-height: 378px; }
 }
 
 .entry-image {
@@ -710,135 +722,90 @@ table th {
   }
 }
 
-// ========== Resume Download Menu ===========
+// ========== Resume Download Menu ==========
 
 .resume-menu {
   position: relative;
-  display: block;
-  width: 200px;
-  margin: 30px auto 0;
-  text-align: center;
-  font-family: 'Consolas', monospace;
+  display: table;
+  margin: 18px 0 0;
+  text-align: left;
 }
 
 .resume-menu .resume-trigger {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  width: auto !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 4px 12px 4px 8px !important;
-  color: #c678dd !important;
-  background: rgba(198, 120, 221, 0.12) !important;
-  border: 2px solid rgba(198, 120, 221, 0.5) !important;
-  border-radius: 20px !important;
-  -webkit-appearance: none;
-  appearance: none;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: #21252b;
+  background: #d19a66;
+  border: 1px solid #d19a66;
+  border-radius: 8px;
   cursor: pointer;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  font: 600 1.5rem 'Outfit', sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
-  &:hover,
-  &:focus-visible,
-  &[aria-expanded='true'] {
-    color: #c678dd !important;
-    background-color: rgba(198, 120, 221, 0.2) !important;
-    border-color: rgba(198, 120, 221, 0.85) !important;
-    outline: none;
+  &:hover, &[aria-expanded='true'] {
+    background: #e2ad7a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(209, 154, 102, 0.3);
   }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 }
 
 button.resume-trigger > .resume-label {
-  color: #61afef !important;
-  font-family: 'Consolas', monospace !important;
-  font-size: 1.2rem !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
+  color: #21252b;
+  font: inherit;
 }
 
+.resume-trigger > i { color: #21252b; font-size: 1.5rem; }
 .resume-chevron {
-  width: 6px;
-  height: 6px;
-  margin-left: 1px;
-  border-right: 2px solid #61afef;
-  border-bottom: 2px solid #61afef;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #21252b;
+  border-bottom: 2px solid #21252b;
   transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease;
 }
-
 .resume-trigger[aria-expanded='true'] .resume-chevron { transform: translateY(2px) rotate(225deg); }
 
 .resume-options {
   position: absolute;
-  z-index: 10;
+  z-index: 100;
   top: calc(100% + 8px);
-  left: 50%;
-  width: 154px;
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 30px);
   overflow: hidden;
   background: #282c34;
-  border: 2px solid rgba(198, 120, 221, 0.5);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-  transform-origin: top center;
-  animation: resumeMenuIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border: 1px solid #d19a66;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 
   a {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 0 12px;
-    color: #98c379;
-    font-size: 0.9rem;
-    letter-spacing: 0.03em;
+    min-height: 44px;
+    padding: 10px 16px;
+    color: #e5c07b;
+    font-size: 1.4rem;
+    font-weight: 500;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease;
-
-    + a { border-top: 1px solid rgba(198, 120, 221, 0.25); }
-
-    &:hover,
-    &:focus-visible {
-      color: #ffffff;
-      background-color: rgba(198, 120, 221, 0.16);
-      outline: none;
-    }
+    + a { border-top: 1px solid #3e4451; }
+    &:hover, &:focus-visible { color: #fff; background: #3e4451; outline: none; }
   }
-}
-
-.resume-options a > span {
-  color: #98c379 !important;
-  font-size: 1rem !important;
-  line-height: 1 !important;
-}
-
-.resume-options .resume-option-icon {
-  color: #98c379 !important;
-  font-size: 0.85rem !important;
-}
-
-@keyframes resumeMenuIn {
-  from { opacity: 0; transform: translate(-50%, -5px) scale(0.98); }
-  to { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 
 @media (max-width: 767px) {
-  .resume-menu { margin-top: 30px; }
+  .resume-menu { margin: 18px auto 0; }
+  .resume-options { left: 50%; transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .resume-trigger,
-  .resume-options,
-  .resume-chevron {
-    animation: none;
-    transition: none;
-  }
+  .resume-trigger, .resume-chevron { transition: none; }
+  .resume-menu .resume-trigger:hover { transform: none; }
 }
 
 // ========== Scroll-triggered Reveal ==========

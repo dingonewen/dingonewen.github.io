@@ -238,6 +238,7 @@ content:
       - layout: three-col-right
         border: weak
         title: NeuroProxy
+        project_image_size: compact
         project_image: /assets/NeuroProxy-process.jpg
         project_image_alt: NeuroProxy interface showing conversation analysis, a cognitive action graph, recall, and message delegation
         link: https://neuroproxy-demo.dingonewen.dev/
