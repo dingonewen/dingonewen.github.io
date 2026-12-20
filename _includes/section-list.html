@@ -17,7 +17,7 @@
     </div>
 
     <div class="col-xs-12 col-sm-4 col-md-4 col-print-12 three-col-details">
-      <h4 id="{{ item.title | slugify }}">{{ item.title }}</h4>
+      <h4 id="{{ item.title | slugify }}">{% if include.section_title == 'Experience' or include.section_title == 'Projects' %}<span class="physics-heading" title="Drag to move; Shift + drag to select text">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h4>
       {%- if item.sub_title -%}<p><b>{{ item.sub_title }}</b></p>{%- endif -%}
       {%- if item.caption -%}<p>{{ item.caption }}</p>{%- endif -%}
       {%- if item.link -%}
@@ -42,7 +42,7 @@
   <div class="row clearfix layout layout-three-col layout-three-col-right border-{{item.border | default: 'no'}}">
 
     <div class="col-xs-12 col-sm-4 col-md-4 col-print-12 three-col-details">
-      <h4 id="{{ item.title | slugify }}">{{ item.title }}</h4>
+      <h4 id="{{ item.title | slugify }}">{% if include.section_title == 'Experience' or include.section_title == 'Projects' %}<span class="physics-heading" title="Drag to move; Shift + drag to select text">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h4>
       {%- if item.sub_title -%}<p><b>{{ item.sub_title }}</b></p>{%- endif -%}
       {%- if item.caption -%}<p>{{ item.caption }}</p>{%- endif -%}
       {%- if item.link -%}
@@ -85,7 +85,7 @@
       {%- if item.image -%}
         <img src="{{ item.image | relative_url }}" alt="{{ item.title | strip_html }}" class="entry-image no-print" loading="lazy">
       {%- endif -%}
-      <h4 id="{{ item.title | slugify }}">{{ item.title }}</h4>
+      <h4 id="{{ item.title | slugify }}">{% if include.section_title == 'Experience' or include.section_title == 'Projects' %}<span class="physics-heading" title="Drag to move; Shift + drag to select text">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h4>
       {%- if item.sub_title -%}<p><b>{{ item.sub_title }}</b></p>{%- endif -%}
       {%- if item.caption -%}<p>{{ item.caption }}</p>{%- endif -%}
 

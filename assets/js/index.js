@@ -31,6 +31,85 @@
   update();
 }());
 
+// Springy headings: Shift-drag retains text selection; touch scrolling stays native.
+(function () {
+  var headings = Array.from(document.querySelectorAll('.physics-heading'));
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!headings.length) return;
+  var states = headings.map(function (el) {
+    return { el: el, x: 0, y: 0, rotation: 0, vx: 0, vy: 0, angularVelocity: 0, drag: false, scroll: el.classList.contains('physics-heading--scroll') };
+  });
+  var frameId = 0, previousTime = 0, lastScroll = window.scrollY, lastScrollTime = performance.now(), scrollOffset = 0;
+  function enabled() { return !motion.matches && finePointer.matches; }
+  function schedule() { if (!frameId && enabled()) frameId = requestAnimationFrame(tick); }
+  function tick(time) {
+    frameId = 0;
+    if (!enabled()) { reset(); return; }
+    var dt = previousTime ? Math.min((time - previousTime) / 1000, .032) : .016;
+    previousTime = time;
+    scrollOffset *= Math.exp(-9 * dt);
+    var moving = Math.abs(scrollOffset) > .02;
+    states.forEach(function (s) {
+      if (!s.drag) {
+        s.vx += (-150 * s.x - 8 * s.vx) / 1.2 * dt;
+        s.vy += (-150 * s.y - 8 * s.vy) / 1.2 * dt;
+        s.angularVelocity += (-150 * s.rotation - 8 * s.angularVelocity) / 1.2 * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.rotation += s.angularVelocity * dt;
+        if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.rotation) + Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.angularVelocity) < .05) s.x = s.y = s.rotation = s.vx = s.vy = s.angularVelocity = 0;
+      }
+      s.el.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + (s.y + (s.scroll ? scrollOffset : 0)).toFixed(2) + 'px,0) rotate(' + s.rotation.toFixed(2) + 'deg)';
+      if (s.drag || s.x || s.y || s.rotation || s.vx || s.vy || s.angularVelocity) moving = true;
+    });
+    if (moving) schedule(); else previousTime = 0;
+  }
+  function reset() {
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = previousTime = scrollOffset = 0;
+    states.forEach(function (s) { s.x = s.y = s.rotation = s.vx = s.vy = s.angularVelocity = 0; s.drag = false; s.el.style.transform = ''; s.el.classList.remove('is-dragging'); });
+  }
+  states.forEach(function (s) {
+    s.el.addEventListener('pointerdown', function (event) {
+      if (!enabled() || event.shiftKey || event.button !== 0 || event.pointerType !== 'mouse') return;
+      event.preventDefault();
+      s.drag = true; s.vx = s.vy = s.angularVelocity = 0; s.startX = event.clientX; s.startY = event.clientY;
+      s.originX = s.x; s.originY = s.y; s.lastX = s.x; s.lastY = s.y; s.lastRotation = s.rotation; s.lastTime = performance.now();
+      s.el.setPointerCapture(event.pointerId); s.el.classList.add('is-dragging'); schedule();
+    });
+    function track(event) {
+      var now = performance.now(), dt = Math.max((now - s.lastTime) / 1000, .001);
+      var x = s.originX + 45 * Math.tanh((event.clientX - s.startX) / 45);
+      var y = s.originY + 30 * Math.tanh((event.clientY - s.startY) / 30);
+      var rotation = Math.max(-15, Math.min(15, x * .12));
+      s.vx = (x - s.lastX) / dt;
+      s.vy = (y - s.lastY) / dt;
+      s.angularVelocity = (rotation - s.lastRotation) / dt;
+      s.x = s.lastX = x; s.y = s.lastY = y; s.rotation = s.lastRotation = rotation; s.lastTime = now;
+      s.lastPointerX = event.clientX; s.lastPointerY = event.clientY;
+    }
+    s.el.addEventListener('pointermove', function (event) { if (s.drag) track(event); });
+    function release(event) {
+      if (!s.drag) return;
+      if (event.type === 'pointerup' && (event.clientX !== s.lastPointerX || event.clientY !== s.lastPointerY)) track(event);
+      if (event.type === 'pointercancel' || performance.now() - s.lastTime > 100) s.vx = s.vy = s.angularVelocity = 0;
+      s.drag = false; s.el.classList.remove('is-dragging'); schedule();
+    }
+    s.el.addEventListener('pointerup', release);
+    s.el.addEventListener('pointercancel', release);
+    s.el.addEventListener('lostpointercapture', release);
+  });
+  window.addEventListener('scroll', function () {
+    var now = performance.now(), delta = window.scrollY - lastScroll, dt = Math.max(now - lastScrollTime, 16);
+    lastScroll = window.scrollY; lastScrollTime = now;
+    if (!enabled()) return;
+    scrollOffset = Math.max(-5, Math.min(5, -delta / dt * 2)); schedule();
+  }, { passive: true });
+  motion.addEventListener('change', reset);
+  finePointer.addEventListener('change', reset);
+}());
+
 // Floating project links bounce inside the viewport and pause for interaction.
 (function () {
   var balls = Array.from(document.querySelectorAll('.project-ball'));

@@ -25,8 +25,8 @@
 
       {% for section in site.content %}
         <div class="container {{ section.layout }}-container section--{{ section.title | slugify }}">
-          <h3 id="{{ section.title | slugify }}">{{ section.title }}</h3>
-          {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}
+          <h3 id="{{ section.title | slugify }}"><span class="physics-heading physics-heading--scroll" title="Drag to move; Shift + drag to select text">{{ section.title }}</span></h3>
+          {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content section_title=section.title %}
         </div>
       {% endfor %}
     </div>
