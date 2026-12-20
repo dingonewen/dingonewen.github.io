@@ -7,13 +7,24 @@
 
   {%- include header.html -%}
 
+  <nav class="section-nav no-print" aria-label="Page sections">
+    <a href="#{{ site.about_title | default: 'About Me' | slugify }}" class="section-nav__link">
+      <span class="section-nav__label">{{ site.about_title | default: 'About Me' }}</span><span class="section-nav__tick" aria-hidden="true"></span>
+    </a>
+    {% for section in site.content %}
+      <a href="#{{ section.title | slugify }}" class="section-nav__link">
+        <span class="section-nav__label">{{ section.title }}</span><span class="section-nav__tick" aria-hidden="true"></span>
+      </a>
+    {% endfor %}
+  </nav>
+
   <main class="page-content" aria-label="Content">
     <div class="wrapper">
 
       {%- include about.html -%}
 
       {% for section in site.content %}
-        <div class="container {{ section.layout }}-container">
+        <div class="container {{ section.layout }}-container section--{{ section.title | slugify }}">
           <h3 id="{{ section.title | slugify }}">{{ section.title }}</h3>
           {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}
         </div>
@@ -34,7 +45,7 @@
         text-align: center; 
         font-size: 1.2rem; 
         color: #828997; 
-        font-family: 'Consolas', 'Monaco', 'Courier New', monospace; 
+        font-family: 'Outfit', sans-serif;
         border-top: 1px solid #3e4451; 
         padding-top: 20px;
         letter-spacing: 0.05em;

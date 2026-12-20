@@ -37,59 +37,54 @@ about_title: Generally Speaking
 about_profile_image: images/weixinphoto.jpg
 about_content: | # this will include new lines to allow paragraphs
   <p style="text-indent: 2em;">
-    I'm a <mark>builder who communicates</mark>. I write code for
-    <strong>distributed systems</strong>, <strong>agent harnesses</strong>,
-    and <strong>AI infrastructure</strong>, but I also know that the
-    best architecture diagram is worthless if nobody in the room
-    understands it. I'm a <mark>high-signal communicator</mark>:
-    brevity, precision, and the occasional well-timed joke to remind
-    everyone we're building software, not performing surgery.
-    I've been on both sides of the product demo, selling technical
-    solutions and building them. I've bridged gaps between engineers,
-    customers, business stakeholders, clinicians, and regulators,
-    and I genuinely enjoy the translation work most people find exhausting.
+  I'm a <mark>builder who communicates</mark>. I write code for
+  <strong>distributed systems</strong>, <strong>agent harnesses</strong>,
+  and <strong>AI infrastructure</strong>, but I also know that the
+  best architecture diagram is worthless if nobody in the room
+  understands it. I'm a <mark>high-signal communicator</mark>:
+  brevity, precision, and the occasional well-timed joke to remind
+  everyone we're building software, not performing surgery.
+  I've been on both sides of the product demo, selling technical
+  solutions and building them. I genuinely enjoy the translation
+  work between engineers, customers, and business stakeholders
+  that most people find exhausting.
   </p>
 
   <p style="text-indent: 2em;">
-    My foundation is deliberately multi-disciplinary. I started in
-    <strong>physics</strong>, earned a <strong>BEng</strong> and
-    <strong>BS</strong> in <strong>food science &amp; engineering</strong>
-    at <strong>CAU</strong> and <strong>Cornell CALS</strong>, and spent
-    three years in life sciences operations managing global partnerships,
-    technical presales, and clinical research pipelines.
-    I've conducted customer discovery, delivered product demos,
-    coordinated POCs, negotiated international partnerships,
-    and helped launch a new market from scratch.
-    Thermodynamics, fluid mechanics, process control, regulatory
-    compliance, cross-functional coordination, and a surprising
-    amount of sales. None of it was software engineering, all of it
-    was training. Controlling volatile biological systems taught me
-    to think in systems, and managing stakeholders across continents
-    taught me to communicate with precision. Both skills transfer
-    directly to building deterministic software and shipping AI
-    products powered by non-deterministic models.
+  My foundation is deliberately multidisciplinary. I started in
+  <strong>physics</strong>, earned a <strong>BEng</strong> and
+  <strong>BS</strong> in <strong>food science &amp; engineering</strong>
+  at <strong>CAU</strong> and <strong>Cornell CALS</strong>,
+  with a minor in <strong>business</strong>, and spent three years
+  in life sciences working across technical presales, global
+  partnerships, and clinical research.
+  Thermodynamics, fluid mechanics, molecular biology, process
+  control, regulatory compliance, and a surprising amount of sales.
+  None of it was software engineering; all of it was training.
+  Controlling volatile biological systems taught me to think in
+  systems, and managing stakeholders across continents taught me
+  to communicate with precision. Both come in handy when building
+  reliable software around non-deterministic AI models.
   </p>
 
   <p style="text-indent: 2em;">
-    Currently at <strong>Penn Engineering</strong>, I'm pursuing a
-    master's in computer science with coursework in machine learning
-    and distributed systems, while building agentic workflows,
-    MCP integrations, and LLM-powered applications.
-    I'm actively looking for <mark>opportunities starting in May 2027</mark>
-    in <strong>AI &amp; Software Engineering</strong>,
-    <strong>Forward Deployed Engineering</strong>,
-    <strong>Solutions Engineering</strong>,
-    <strong>Technical GTM</strong>, and
-    <strong>Technical Product &amp; Program Management</strong>,
-    especially roles where I can stay close to both the architecture
-    and the people using it. I also call myself a
-    <mark>Humor Retriever</mark>: loyal to the joke, always chasing
-    the laugh, and deeply committed to the belief that if you can't
-    explain a complex model with a smile, you don't understand it
-    well enough. If you want to talk hybrid search, RAG optimization,
-    system design, technical GTM, or why most meetings could have
-    been a well-structured email, my inbox is always open.
+  Currently at <strong>Penn Engineering</strong>, I'm pursuing
+  a master's in computer science, exploring distributed systems,
+  machine learning, and agentic AI. I'm actively looking for
+  <mark>opportunities starting in May 2027</mark> in
+  <strong>AI &amp; Software Engineering</strong>,
+  <strong>Forward Deployed &amp; Solutions Engineering</strong>,
+  <strong>Technical GTM</strong>, and
+  <strong>Technical Product &amp; Program Management</strong>.
+  I particularly enjoy roles where I can stay close to both the
+  architecture and the people using it.
+  I also call myself a <mark>Humor Retriever</mark>:
+  loyal to the joke, always chasing the laugh.
+  If you want to talk agent orchestration, system design,
+  technical GTM, or why most meetings could have been
+  a well-structured email, my inbox is always open.
   </p>
+
 
 content:
 
@@ -137,25 +132,25 @@ content:
         sub_title: "<a href='https://medicscribe.ai/' target='_blank'>Stealth AI Startup</a>"
         caption: Jul 2026 - Oct 2026
         quote: >
-          An AI-powered ambient scribe platform for emergency medical services, transforming field conversations into structured clinical documentation and piloted by Stanford's EMT group.
+          An AI-powered ambient scribe platform for emergency medical services, transforming field conversations into structured clinical documentation and piloted by Stanford's EMT group
         description: |
-          - Owned mobile frontend and secure data pipeline development, translating EMT workflows and clinical requirements into reliable product functionality for high-stress environments.
-          - Architected an asynchronous AI documentation pipeline integrating AssemblyAI, Claude API, and NEMSIS v3.5 report generation, addressing timeout and context-window limitations on 45–120 minute field recordings.
-          - Implemented PHI encryption (AES-256-GCM), JWT authentication, PostgreSQL Row-Level Security, encrypted offline buffering, and organization-specific data retention controls.
-          - Validated system reliability through stress testing on long, multi-speaker recordings, implementing retry mechanisms, graceful degradation, and fallback strategies across third-party AI integrations.
+          - Owned **mobile frontend** and **secure data pipeline** development, translating EMT workflows and clinical requirements into reliable product functionality for high-stress environments.
+          - Architected an **asynchronous AI documentation pipeline** integrating **AssemblyAI, Claude API,** and **NEMSIS v3.5** report generation, addressing timeout and context-window limitations on **45–120 minute field recordings**.
+          - Implemented HIPAA-oriented security controls, including **PHI encryption (AES-256-GCM)**, **JWT authentication**, **PostgreSQL Row-Level Security**, encrypted offline buffering, and organization-specific data retention controls.
+          - Validated system reliability through **stress testing** on long, multi-speaker recordings, implementing retry mechanisms, graceful degradation, and fallback strategies across third-party AI integrations.
       
       - layout: right
         title: Software Engineer Intern
         sub_title: "<a href='https://www.cronwell.ai/' target='_blank'>Cronwell</a>"
         caption: Jul 2026 - Sep 2026
         quote: >
-          A Techstars-backed AI procurement SaaS platform helping manufacturers streamline sourcing, purchase orders, and supplier communication.
+          A Techstars-backed AI procurement SaaS platform helping manufacturers streamline sourcing, purchase orders, and supplier communication
         description: |
           - Owned end-to-end development across AI agents, distributed execution, serverless infrastructure, email automation, and enterprise authentication in a three-month startup internship.
-          - Ported an LLM-powered email classifier to WebAssembly on Akamai Functions, validated its behavior against a 100-email corpus, and integrated it into the production email pipeline.
-          - Built agent orchestration and distributed execution infrastructure using Mastra, Fastify, Redis/BullMQ, and OpenTelemetry; benchmarked 32 concurrent mock agent executions with zero failures and P99 handler latency of 3 ms.
-          - Shipped enterprise SSO and API integrations using Microsoft Entra ID, SAML 2.0, Microsoft Graph, Outlook, and Salesforce, connecting existing business applications through a unified interface.
-          - Developed email infrastructure and automated evaluation tooling using Cloudflare Workers, D1, and synthetic test data to support procurement automation workflows.
+          - Ported an LLM-powered email classifier to **WebAssembly** on **Akamai Functions**, validated its behavior against a **100-email corpus**, and integrated it into the production email pipeline.
+          - Built **agent orchestration** and **distributed execution** infrastructure using **Mastra, Fastify, Redis/BullMQ,** and **OpenTelemetry**; benchmarked **32 concurrent mock agent executions** with zero failures and **P99 handler latency of 3 ms**.
+          - Shipped **enterprise SSO** and **API integrations** using **Microsoft Entra ID, SAML 2.0, Microsoft Graph, Outlook,** and **Salesforce**, connecting existing business applications through a unified interface.
+          - Developed email infrastructure and automated evaluation tooling using **Cloudflare Workers, D1**, and synthetic test data to support procurement automation workflows.
 
       - layout: three-col
         image: /assets/TROPHY.JPEG
@@ -172,13 +167,13 @@ content:
         sub_title: "<a href='https://www.amerigoscientific.com/' target='_blank'>Amerigo Scientific</a>"
         caption: Jun 2023 - May 2025
         quote: >
-          A global B2B biotechnology distributor and e-commerce company connecting pharmaceutical companies, research institutions, and laboratories with international manufacturers and suppliers.
+          A global B2B biotechnology distributor and e-commerce company connecting pharmaceutical companies, research institutions, and laboratories with international manufacturers and suppliers
         description: | # this will include new lines to allow paragraphs
-          - Owned the end-to-end B2B technical sales cycle, including customer prospecting, technical discovery, solution recommendations, product demonstrations, POCs, commercial negotiations, and delivery coordination.
-          - Worked directly with pharmaceutical, biotechnology, and academic customers to understand experimental requirements, evaluate technical specifications, recommend laboratory instruments, and coordinate manufacturer-led product validation and trials.
-          - Negotiated partnerships with 100+ global organizations across North America, Europe, and Asia, contributing to 85% of annual sales revenue.
-          - Built and deployed marketing automation workflows using JavaScript and Python, leveraging customer and sales data to streamline outreach, optimize sales funnels, and improve pipeline efficiency.
-          - Coordinated cross-functional delivery across Engineering, Sales, Procurement, and Logistics, managing dependencies, resource allocation, and customer expectations while reporting progress and strategic recommendations to C-suite leadership.
+          - Owned the **end-to-end B2B technical sales cycle**, including customer prospecting, **technical discovery**, solution recommendations, **product demonstrations, POCs**, commercial negotiations, and delivery coordination.
+          - Worked directly with pharmaceutical, biotechnology, and academic customers to understand experimental requirements, evaluate technical specifications, recommend laboratory instruments, and coordinate **manufacturer-led product validation** and **trials**.
+          - Negotiated partnerships with **100+ global organizations** across North America, Europe, and Asia, contributing to **85% of annual sales revenue**.
+          - Built and deployed **marketing automation workflows** using **JavaScript** and **Python**, leveraging customer and sales data to streamline outreach, optimize sales funnels, and improve pipeline efficiency.
+          - Coordinated cross-functional delivery across Engineering, Sales, Procurement, and Logistics, managing dependencies, resource allocation, and customer expectations while reporting progress and strategic recommendations to **C-suite leadership**.
           - Represented the company at major U.S. pharmaceutical and biotechnology conferences, conducted on-site customer visits, identified new business opportunities, and translated market insights into product and commercial strategies.
 
       - layout: right
@@ -186,12 +181,12 @@ content:
         sub_title: "<a href='https://www.kobrienlab.com/' target='_blank'>Cornell University, O'Brien Lab</a>"
         caption: Dec 2022 - Jun 2023
         quote: >
-          Supported clinical research programs investigating the nutritional, genetic, and hormonal determinants of maternal and child health.
+          Supported clinical research programs investigating the nutritional, genetic, and hormonal determinants of maternal health
         description: | # this will include new lines to allow paragraphs
           - Initiated role through onsite internship (Jun – Aug 2022) and was invited to return as a part-time remote coordinator to continue supporting clinical studies
-          - Recruited, screened, and retained human subjects, ensuring compliance with clinical research protocols and IRB requirements
+          - Recruited, screened, and retained human subjects, ensuring compliance with **clinical research protocols** and **IRB requirements**
           - Coordinated participant scheduling and visits; assisted with IRB submissions, protocol development, and SOP documentation
-          - Performed statistical data analysis of dietary recall datasets using Python, R, and JMP to support research outcomes
+          - Performed statistical data analysis of dietary recall datasets using **Python, R,** and **JMP** to support research outcomes
           - Oversaw biospecimen handling, storage, and quality control; managed lab operations and collaborated closely with PI and study team
 
       - layout: right
@@ -201,7 +196,7 @@ content:
         quote: >
           A global independent market leader in genomics, clinical studies and BioPharma Contract Development and Manufacturing
         description: | # this will include new lines to allow paragraphs
-          - Performed client sample testing and assay development in a BSL-2 laboratory under cGMP, GLP, and USP standards.
+          - Performed client sample testing and assay development in a **BSL-2 laboratory** under **cGMP, GLP,** and **USP** standards.
           - Collaborated with project managers and scientific teams to deliver accurate analytical results within client-defined timelines.
           - Utilized LIMS, electronic laboratory notebooks, and analytical instrumentation to maintain data integrity, traceability, and quality standards.
 
@@ -212,9 +207,9 @@ content:
         quote: >
           A global independent market leader in genomics, clinical studies and BioPharma Contract Development and Manufacturing
         description: | # this will include new lines to allow paragraphs
-          - Led a five-member team in launching EasyTransfer's U.S. East Coast market from the ground up, establishing its initial regional customer base.
+          - Led a **five-member team** in launching EasyTransfer's U.S. East Coast market from the ground up, establishing its initial regional customer base.
           - Drove early market development, customer acquisition, outreach, and relationship building, laying the foundation for subsequent regional expansion.
-          - Gained firsthand experience in zero-to-one go-to-market execution within an early-stage fintech startup.
+          - Gained firsthand experience in **zero-to-one go-to-market execution** within an early-stage fintech startup.
 
   - title: Projects
     layout: list
@@ -232,10 +227,10 @@ content:
         quote: >
             Penn Engineering CIS 5050: Software Systems Final project
         description: |
-          - Collaborated in a four-person team to build a C++ distributed platform with tablet sharding, three-replica primary-backup replication, WAL and checkpoint recovery, and HTTP load balancing.
-          - Implemented Mail and Drive services on the shared KV layer, including nested folders, atomic CPUT-based directory updates, and bounded retries with randomized backoff.
-          - Integrated streaming uploads and downloads for files up to 500 MiB using 4 MiB chunks, with persistent upload records, renewable leases, and resumable cleanup for interrupted transfers.
-          - Built inbound and outbound SMTP with MIME parsing, DNS MX lookup, multi-recipient delivery, server failover, and explicit reporting of partial and unconfirmed deliveries.
+          - Collaborated in a **four-person team** to build a **C++ distributed platform** with tablet sharding, **three-replica primary-backup replication**, **WAL** and **checkpoint recovery**, and HTTP load balancing.
+          - Implemented **Mail** and **Drive services** on the shared KV layer, including nested folders, **atomic CPUT-based directory updates**, and bounded retries with randomized backoff.
+          - Integrated **streaming uploads** and **downloads** for files up to **500 MiB** using **4 MiB chunks**, with persistent upload records, renewable leases, and resumable cleanup for interrupted transfers.
+          - Built inbound and outbound **SMTP** with MIME parsing, DNS MX lookup, multi-recipient delivery, server failover, and explicit reporting of partial and unconfirmed deliveries.
  
       - layout: left
         border: weak
@@ -249,11 +244,11 @@ content:
         quote: >
           "For minds that wander, and hearts that care." - built at HackPrinceton 2026.
         description: |
-          - Built a full-stack application with React, TypeScript, Fastify, and Mastra, combining conversation analysis, persistent memory, and messaging in responsive desktop and mobile interfaces
-          - Designed an interactive Cognitive Action Graph with React Flow and SQLite, connecting people, tasks, questions, and relationship context while distinguishing reported facts from interpretations
-          - Integrated real iMessage communication through Photon 2.0, with explicit send approval, signed webhooks, duplicate-send protection, and separately authorized contextual AutoReply
-          - Implemented a read-only memory retrieval tool using BM25 ranking and validated source IDs, enabling context recovery with links to saved graph records
-          - Connected phone voice capture through ElevenLabs over SIP and added metadata-only OpenTelemetry tracing with optional Logfire export
+          - Built a full-stack application with **React, TypeScript, Fastify,** and **Mastra**, combining conversation analysis, persistent memory, and messaging in responsive desktop and mobile interfaces.
+          - Designed an interactive **Cognitive Action Graph** with **React Flow** and **SQLite**, connecting people, tasks, questions, and relationship context while distinguishing reported facts from interpretations.
+          - Integrated real **iMessage** communication through Photon 2.0, with **explicit send approval**, signed webhooks, duplicate-send protection, and separately authorized contextual AutoReply.
+          - Implemented a read-only memory retrieval tool using **BM25 ranking** and validated source IDs, enabling context recovery with links to saved graph records.
+          - Connected phone voice capture through **ElevenLabs over SIP** and added metadata-only **OpenTelemetry tracing** with optional Logfire export.
 
       - layout: left
         title: Regatta
@@ -264,12 +259,12 @@ content:
             icon: fas fa-ship
             url: https://github.com/dingonewen/regatta
         quote: >
-          32 concurrent AI agents running on WebAssembly edge infrastructure with OpenTelemetry distributed tracing.
+          WebAssembly edge agent infrastructure with OpenTelemetry distributed tracing, benchmarked with 32 concurrent mock agents.
         description: |
-          - TypeScript compiled to a single self-contained .wasm binary (esbuild + ComponentizeJS + StarlingMonkey engine), deployed identically on local Spin and Akamai's global edge network with no code changes
-          - 32-agent concurrent benchmark harness with staggered and concurrent launch modes, per-agent cold-start measurement, and CPU/memory time-series monitoring; 32/32 zero-failure at 32 concurrency on Akamai Functions
-          - Multi-turn tool-calling loop with 6 tools across 24 tool calls per agent; dual mock/real LLM modes supporting Anthropic, DeepSeek, OpenAI, and Groq via automatic API format detection
-          - OpenTelemetry tracing with per-turn and per-tool spans exported as standard OTLP JSON; handler execution avg 2ms (P99 3ms) on Akamai, Wasm cold-start invisible at the HTTP layer
+          - **TypeScript** compiled to a single self-contained .wasm binary (**esbuild + ComponentizeJS + StarlingMonkey engine**), deployed identically on local Spin and Akamai's global edge network with no code changes.
+          - **32-agent concurrent mock-agent benchmark** harness with staggered and concurrent launch modes, per-agent cold-start measurement, and CPU/memory time-series monitoring; **32/32 zero-failure** at 32 concurrency on **Akamai Functions**.
+          - Multi-turn tool-calling loop with **6 tools** across **24 tool calls per agent**; dual mock/real LLM modes supporting Anthropic, DeepSeek, OpenAI, and Groq via automatic API format detection.
+          - **OpenTelemetry tracing** with per-turn and per-tool spans exported as standard **OTLP JSON**; handler latency **avg 2ms (P99 3ms)** on Akamai, excluding full LLM response latency; Wasm cold-start invisible at the HTTP layer.
 
       - layout: left
         title: Sail
@@ -282,10 +277,10 @@ content:
         quote: >
            A terminal coding agent with supervisor-subagent architecture, on-demand skills, and OTLP observability — from-scratch rewrite of Pi on Mastra.
         description: |
-          - Supervisor + 3 specialized subagents (reviewer, explorer, fixer) with tool-level access control — read-only tools injected at construction so reviewer/explorer physically can't write or execute. LLM-driven routing with parallel delegation via backgroundTasks
-          - On-demand skills system — 4 lazy-loaded SKILL.md files extracted from system prompts, discoverable and user-extensible. BM25 full-text search, 15 workspace tools across 5 modules, plus custom web_fetch tool via Mastra createTool()
-          - OTLP observability with full-content spans — custom exporter producing traceId/spanId/parentSpanId hierarchy, every model_turn carries complete prompt + response, every tool_call carries full args + result. Verified on Logfire; compatible with any OTLP backend
-          - Mastra runtime with LibSQL memory (working, observational, semantic recall), multi-provider config, tree-structured sessions, and Catppuccin TUI — 3-package TypeScript monorepo, 23 tests
+          - Supervisor + **3 specialized subagents** (reviewer, explorer, fixer) with **tool-level access control** — read-only tools injected at construction so reviewer/explorer physically can't write or execute. LLM-driven routing with parallel delegation via backgroundTasks.
+          - On-demand skills system — **4 lazy-loaded SKILL.md files** extracted from system prompts, discoverable and user-extensible. **BM25 full-text search**, **15 workspace tools across 5 modules**, plus custom web_fetch tool via Mastra createTool().
+          - **OTLP observability** with full-content spans — custom exporter producing traceId/spanId/parentSpanId hierarchy, every model_turn carries complete prompt + response, every tool_call carries full args + result. Verified on Logfire; compatible with any OTLP backend.
+          - Mastra runtime with **LibSQL memory** (working, observational, semantic recall), multi-provider config, tree-structured sessions, and Catppuccin TUI — **5-package TypeScript monorepo, 23 tests**.
 
       - layout: left
         title: Vellum
@@ -298,11 +293,11 @@ content:
         quote: >
            An LLM-powered autonomous email agent with a built-in persona-driven integration testing sandbox.
         description: |
-          - Dual-architecture — Autonomous Agent classifies incoming mail (ignore / auto-reply / manager draft) via a DeepSeek-powered classify → reply → dispatch pipeline; Integration Testing Sandbox generates realistic multi-persona email threads across Gmail and Outlook for regression testing and training data generation
-          - Event-driven daemon system — dual polling agents (buyer / supplier) with adaptive rate-limiting that automatically back off under API limits and recover; SQLite-persisted crash recovery with resume-from-breakpoint
-          - Cross-platform threading — engineered Gmail/Outlook message ID resolution via recipient inbox polling to produce proper In-Reply-To headers across Nylas grant boundaries
-          - Interface-driven LLM layer — `Classifier` and `ReplyGenerator` interfaces swap between rule-based (zero-dependency) and LLM-powered (DeepSeek via Anthropic SDK) in one line; persona-specific prompts with temperature-tuned diversity for training data quality
-          - TypeScript + Node.js + SQLite — 12 runtime dependencies; OAuth flow for mailbox connection with grant type labeling (buyer / supplier / manager); zero-dependency PDF generation
+          - Dual-architecture — **Autonomous Agent** classifies incoming mail (ignore / auto-reply / manager draft) via a DeepSeek-powered classify → reply → dispatch pipeline; **Integration Testing Sandbox** generates realistic multi-persona email threads across Gmail and Outlook for regression testing and training data generation.
+          - **Event-driven daemon system** — dual polling agents (buyer / supplier) with adaptive rate-limiting that automatically back off under API limits and recover; **SQLite-persisted crash recovery** with resume-from-breakpoint.
+          - Cross-platform threading — engineered **Gmail/Outlook message ID resolution** via recipient inbox polling to produce proper In-Reply-To headers across Nylas grant boundaries.
+          - Interface-driven LLM layer — `Classifier` and `ReplyGenerator` interfaces swap between rule-based (zero-dependency) and LLM-powered (DeepSeek via Anthropic SDK) in one line; persona-specific prompts with temperature-tuned diversity for training data quality.
+          - **TypeScript + Node.js + SQLite** — 12 runtime dependencies; **OAuth flow** for mailbox connection with grant type labeling (buyer / supplier / manager); zero-dependency PDF generation.
 
       - layout: left
         border: weak
@@ -316,10 +311,10 @@ content:
         quote: >
           A production-grade omnichannel analytics platform — modeled after a real e-commerce business — with a survival analysis churn model, multi-source revenue reconciliation, and a DCF LTV simulator built for non-technical stakeholders.
         description: |
-          - Omnichannel revenue reconciliation — unified contribution margin ledger across Shopify, Amazon FBA/FBM, and 3PL freight
-          - Subscriber retention intelligence — regularized CoxPH survival model scoring every member with a Churn Risk Index and subscription runway
-          - Growth ROI simulation — 8-parameter DCF LTV calculator with break-even sensitivity analysis and margin-accretion signal
-          - Domain-agnostic architecture — the full pipeline (ingestion → features → survival model → drift monitoring) transfers to any subscription or repeat-purchase business
+          - Omnichannel **revenue reconciliation** — unified contribution margin ledger across Shopify, Amazon FBA/FBM, and 3PL freight.
+          - Subscriber retention intelligence — regularized **CoxPH survival model** scoring every member with a Churn Risk Index and subscription runway.
+          - Growth ROI simulation — **8-parameter DCF LTV calculator** with break-even sensitivity analysis and margin-accretion signal.
+          - Domain-agnostic architecture — the full pipeline (ingestion → features → survival model → **drift monitoring**) transfers to any subscription or repeat-purchase business.
       
       - layout: left
         border: weak
@@ -333,10 +328,10 @@ content:
         quote: >
           Dingle is a personal hybrid search engine that indexes your own documents and lets you search and query them using natural language — powered by hybrid BM25 + vector search and a RAG pipeline backed by Claude.
         description: |
-          - Built a C++ HTTP server from scratch — raw POSIX sockets, thread pool, BM25 inverted index, no third-party libraries
-          - Hybrid retrieval — fuses keyword and hybrid search via Reciprocal Rank Fusion for results that outperform either method alone
-          - Full RAG pipeline — top-k document retrieval passed to Claude Haiku with prompt caching for grounded, cited answers
-          - Personal knowledge base — index your own .txt documents and query them like a second brain
+          - Built a **C++ HTTP server** from scratch — raw POSIX sockets, thread pool, **BM25 inverted index**, no third-party libraries.
+          - Hybrid retrieval — fuses keyword and hybrid search via **Reciprocal Rank Fusion** for results that outperform either method alone.
+          - **Full RAG pipeline** — top-k document retrieval passed to Claude Haiku with prompt caching for grounded, cited answers.
+          - Personal knowledge base — index your own .txt documents and query them like a second brain.
 
       - layout: left
         border: weak
@@ -350,12 +345,12 @@ content:
         quote: >
           A Chrome extension that transforms your AI chat history into an interactive thinking tree
         description: |
-          - Visualizing thought drift - Detects topic shifts and maps them as branching nodes in real time
-          - On-device AI intelligence - Runs semantic embeddings locally via WASM, no data leaves your browser
-          - Frictionless interaction - Inline "Branch Here" buttons appear directly on AI responses
-          - Surgical tree editing - Drag nodes with magnetic snap, reparent entire subtrees, undo/redo 20 steps
-          - Zero-conflict injection - Shadow DOM sidebar lives alongside ChatGPT and Gemini without CSS clashes
-          - Local-first privacy - IndexedDB storage with no cloud sync, no telemetry, no accounts
+          - Visualizing thought drift - Detects topic shifts and maps them as branching nodes in real time.
+          - On-device AI intelligence - Runs **semantic embeddings locally via WASM**, no data leaves your browser.
+          - Frictionless interaction - Inline "Branch Here" buttons appear directly on AI responses.
+          - Surgical tree editing - Drag nodes with magnetic snap, reparent entire subtrees, undo/redo **20 steps**.
+          - Zero-conflict injection - **Shadow DOM** sidebar lives alongside ChatGPT and Gemini without CSS clashes.
+          - Local-first privacy - **IndexedDB storage** with no cloud sync, no telemetry, no accounts.
 
       - layout: left
         border: weak
@@ -385,10 +380,10 @@ content:
         quote: >
           Oystraz is a gamified health tracking and life simulation app where your real-world choices directly influence your virtual character's performance.
         description: |          
-          - Gamifying health - Your real-world choices power a virtual character
-          - Providing a safe stress outlet - Prank your virtual octopus boss instead of real confrontation
-          - Anti-hustle philosophy - Our AI companion Pearl actively discourages overwork
-          - Making tracking fun - Ocean theme, pixel art, and playful interactions
+          - Gamifying health - Your real-world choices power a virtual character.
+          - Providing a safe stress outlet - Prank your virtual octopus boss instead of real confrontation.
+          - Anti-hustle philosophy - Our AI companion Pearl actively discourages overwork.
+          - Making tracking fun - Ocean theme, pixel art, and playful interactions.
           
       - layout: left
         border: weak
@@ -402,11 +397,11 @@ content:
         quote: >
           A professional web-based application for comprehensive genetic variant analysis
         description: |          
-          - Architected multi-API integration system for genetic variant annotation with clinical interpretation
-          - Designed gene symbol search feature and ACMG-compliant pathogenicity visualizations
-          - Directed API selection strategy and performance optimization (95% faster with caching)
-          - Established comprehensive testing framework (24 test cases) and Docker deployment pipeline
-          - Balanced technical trade-offs between feature scope, user experience, and development timeline
+          - Architected **multi-API integration** system for genetic variant annotation with clinical interpretation.
+          - Designed gene symbol search feature and **ACMG-compliant pathogenicity visualizations**.
+          - Directed API selection strategy and performance optimization (**95% faster with caching**).
+          - Established comprehensive testing framework (**24 test cases**) and **Docker deployment pipeline**.
+          - Balanced technical trade-offs between feature scope, user experience, and development timeline.
       
 #      - layout: left
 #        border: weak
@@ -467,9 +462,9 @@ content:
         quote: >
           Bioavailability of Docosahexaenoic Acid From Biofortified Chicken
         description: |
-          - Participated in the Empowering U.S. Broiler Production for Transformation and Sustainability project with a grant from USDA
-          - Analyzed and interpreted fatty acids content in human studies using JMP and Excel
-          - Completed an oral presentation and poster session titled Bioavailability of DHA From Biofortified Chicken
+          - Participated in the Empowering U.S. Broiler Production for Transformation and Sustainability project with a grant from USDA.
+          - Analyzed and interpreted fatty acids content in human studies using JMP and Excel.
+          - Completed an oral presentation and poster session titled Bioavailability of DHA From Biofortified Chicken.
           
       - layout: left
         border: weak
@@ -483,9 +478,9 @@ content:
         quote: >
             Even the gut microbiota of honeybees is powerful.
         description: | # this will include new lines to allow paragraphs
-          - Our results illustrate the prevalence of strain-level variations in the metabolic potentials and the distributions of antibiotic-resistant genes in Chinese bumblebee gut bacteria
-          - Performed honeybee dissections, sample collection, PCR sequencing, and meta-analysis of sequencing data; contributing 30h/week for two years
-          - Portions of my work were incorporated into an additional publications on <a href='https://doi.org/10.1073/pnas.1916224116' target='_blank'>PNAS</a>, contributing to the study of gut microbiota
+          - Our results illustrate the prevalence of strain-level variations in the metabolic potentials and the distributions of antibiotic-resistant genes in Chinese bumblebee gut bacteria.
+          - Performed honeybee dissections, sample collection, **PCR sequencing**, and meta-analysis of sequencing data; contributing **30h/week for two years**.
+          - Portions of my work were incorporated into an additional publications on <a href='https://doi.org/10.1073/pnas.1916224116' target='_blank'><strong>PNAS</strong></a>, contributing to the study of gut microbiota.
           
   - title: More About Me          
     layout: text

@@ -1,3 +1,36 @@
+// Keep the section ruler in sync with the heading nearest the top of the page.
+(function () {
+  var links = Array.from(document.querySelectorAll('.section-nav__link'));
+  var sections = links.map(function (link) {
+    return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  });
+  var scheduled = false;
+
+  function update() {
+    var current = 0;
+    sections.forEach(function (section, index) {
+      if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.3) current = index;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = links.length - 1;
+    }
+    links.forEach(function (link, index) {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    scheduled = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!scheduled) {
+      scheduled = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}());
+
 // Resume menu — works with pointer, keyboard, and assistive technology.
 (function () {
   var menu = document.querySelector('.resume-menu');
@@ -71,7 +104,7 @@
     Array.from(parent.children)
       .filter(function (c) { return c.classList.contains('layout'); })
       .forEach(function (sib, i) {
-        sib.dataset.revealDelay = (i * 0.09).toFixed(2);
+        sib.dataset.revealDelay = Math.min(i * 0.04, 0.12).toFixed(2);
       });
   });
 
@@ -86,7 +119,7 @@
       el.classList.add('is-visible');
       observer.unobserve(el);
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 100px 0px' });
 
   cards.forEach(function (el) { observer.observe(el); });
 }());

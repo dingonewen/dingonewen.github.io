@@ -3,6 +3,91 @@
 
 @import 'modern-resume-theme';
 
+// Section ruler: compact at rest, with labels on hover or keyboard focus.
+.section-nav {
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 12px 10px 0;
+}
+
+.section-nav__link {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  min-height: 36px;
+  padding-right: 8px;
+  color: #abb2bf;
+  text-decoration: none;
+}
+
+.section-nav__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  color: #007bff;
+  font: 500 1.2rem 'Outfit', sans-serif;
+  transition: max-width 0.2s ease, opacity 0.2s ease, margin 0.2s ease;
+}
+
+.section-nav__tick {
+  width: 14px;
+  height: 2px;
+  margin-right: 10px;
+  background: #007bff;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.section-nav:hover .section-nav__label,
+.section-nav:focus-within .section-nav__label {
+  max-width: 180px;
+  opacity: 1;
+}
+
+.section-nav__link:hover,
+.section-nav__link:focus-visible,
+.section-nav__link[aria-current='location'] { color: #007bff; }
+
+.section-nav__link[aria-current='location'] .section-nav__label { color: #d19a66; }
+
+.section-nav__link:hover .section-nav__tick,
+.section-nav__link:focus-visible .section-nav__tick {
+  width: 24px;
+  background: #007bff;
+}
+
+.section-nav__link[aria-current='location'] .section-nav__tick {
+  width: 24px;
+  background: #d19a66;
+}
+
+.section-nav__link:focus-visible { outline: 2px solid #61afef; outline-offset: -2px; }
+
+@media (max-width: 767px) {
+  .section-nav {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    margin: 0 15px 20px;
+    padding: 8px;
+    transform: none;
+  }
+  .section-nav__link { flex: 0 0 auto; padding: 0 10px; }
+  .section-nav__label { max-width: none; opacity: 1; }
+  .section-nav__tick { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-nav__label, .section-nav__tick { transition: none; }
+}
+
 // ========== Animations ==========
 
 // Name reveal on load
@@ -112,9 +197,12 @@ mark:hover {
 blockquote,
 .quote,
 p.quote {
+  color: #d19a66;
   font-size: 0.85rem;
   line-height: 1.4;
 }
+
+.quote a, blockquote a { color: #d19a66; }
 
 // Projects / Education / Experience table content — normal size
 table,
@@ -129,6 +217,17 @@ table th {
 .content li {
   font-size: 1.1rem;
   line-height: 1.7;
+}
+
+.section--education .content p,
+.section--education .content li,
+.section--experience .content p,
+.section--experience .content li,
+.section--experience .three-col-body p,
+.section--experience .three-col-body li,
+.section--projects .content p,
+.section--projects .content li {
+  font-size: 1.4rem;
 }
 
 // Description bullet lists — readable spacing + styled markers
@@ -456,6 +555,13 @@ table th {
   color: #e5c07b;
 }
 
+.section--experience .layout .details h4,
+.section--experience .layout .details h4 a,
+.section--experience .layout-three-col .three-col-details h4,
+.section--experience .layout-three-col .three-col-details h4 a {
+  color: #98c379;
+}
+
 .layout-three-col .three-col-details h4 a:hover {
   color: #528bff;
   text-decoration: underline;
@@ -465,7 +571,7 @@ table th {
 .layout-three-col .three-col-body .three-col-quote {
   background-color: #21252b;
   border-left: 4px solid #61afef;
-  color: #e5999d;
+  color: #d19a66;
   padding: 10px 15px;
   text-align: left;
   font-style: italic;
@@ -684,10 +790,10 @@ button.resume-trigger > .resume-label {
 
 @media (prefers-reduced-motion: no-preference) {
   .scroll-reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity: 1;
+    transform: translateY(12px);
+    transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.3s ease,
                 color 0.3s ease,
                 background-color 0.3s ease;
@@ -767,4 +873,21 @@ button.resume-trigger > .resume-label {
     opacity: 1;
     max-width: 500px;
   }
+}
+
+// Typography hierarchy: expressive headings, readable copy, and monospace code.
+body, h1, h2, h3, h4, h5, h6,
+.status-badge, .resume-menu, button.resume-trigger > .resume-label {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+body { font-weight: 400; }
+h1 { font-weight: 800; }
+h3 { font-weight: 700; }
+h4, .layout .details h4, .layout .details h4 a,
+.layout-three-col .three-col-details h4,
+.layout-three-col .three-col-details h4 a { font-weight: 600; }
+code, pre, kbd, samp, .tech-stack {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-weight: 400;
 }
