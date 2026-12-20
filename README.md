@@ -81,18 +81,22 @@ Personal portfolio and resume site for Yiwen Ding, a Penn Master of Applied Scie
 
 ## Local Development
 
-Install Ruby and Bundler first, then run:
+Use Docker Desktop with WSL integration enabled (or Docker Engine and the Compose plugin on Linux). Ruby and Bundler run inside the container; they are not required on the host. From the repository directory, start the site:
 
 ```bash
-git clone https://github.com/dingonewen/dingonewen.github.io.git
-cd dingonewen.github.io
-bundle install
-bundle exec jekyll serve
+docker compose -f .docker-compose.yml up -d
+docker compose -f .docker-compose.yml logs -f
 ```
 
-Visit `http://localhost:4000`.
+Open <http://localhost:4000> after the logs report that the server is running. The first start downloads the Ruby image and installs the gems, which can take several minutes. Stop following logs with `Ctrl+C`; the server keeps running. To stop the server:
 
-> The `Gemfile` uses the `github-pages` gem so local rendering follows GitHub Pages as closely as possible. The `_site/` directory is generated locally and git-ignored. Hard-refresh after deploys to bypass browser cache.
+```bash
+docker compose -f .docker-compose.yml down
+```
+
+The project directory is mounted into the container. Jekyll watches for changes using polling, including when the repository is on the Windows filesystem under `/mnt/c` in WSL; refresh the browser after a rebuild. Polling on `/mnt/c` can be slower than working from the WSL Linux filesystem. Jekyll reads `_config.yml` only at startup: after editing it, restart the service with `docker compose -f .docker-compose.yml restart`, then check the logs again.
+
+The existing `Gemfile` uses the `github-pages` gem. The container uses Ruby 3.3.4, matching the Ruby version listed by GitHub Pages, and stores installed gems and the local dependency lockfile in a named Docker volume rather than changing the repository. Since the Gemfile is not version-pinned, the locally resolved gem version can differ from GitHub's deployed version. Site output is generated inside the container. Run `docker compose -f .docker-compose.yml down -v` only if you also want to remove the gem cache; the next start will download the gems again.
 
 ---
 
@@ -101,6 +105,7 @@ Visit `http://localhost:4000`.
 ```
 _config.yml              # All content and site config
 Gemfile                  # Local GitHub Pages / Jekyll dependency
+.docker-compose.yml      # Containerized local development
 assets/
   main.scss              # Custom styles: animations, layouts, refinements
   js/index.js            # Scroll reveal, cursor spotlight, console easter egg

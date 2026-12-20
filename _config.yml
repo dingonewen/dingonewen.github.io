@@ -137,25 +137,25 @@ content:
         sub_title: "<a href='https://medicscribe.ai/' target='_blank'>Stealth AI Startup</a>"
         caption: Jul 2026 - Oct 2026
         quote: >
-          An AI-powered ambient scribe platform for paramedics, generating real-time clinical documentation from field audio using speech-to-text and LLM-based report generation.
+          An AI-powered ambient scribe platform for emergency medical services, transforming field conversations into structured clinical documentation and piloted by Stanford's EMT group.
         description: |
-          | Architected dual-path transcription pipeline combining real-time WebSocket streaming (for on-screen feedback) with asynchronous batch diarization (for final PCR generation), then optimized the backend from blocking synchronous calls to async submit-and-webhook flows to eliminate timeout failures on 45–120 minute field recordings
-          | Designed intelligent long-transcript handling for Claude-based PCR generation with automatic chunking, sub-report synthesis, and fallback strategies to handle transcripts exceeding LLM context windows while maintaining NEMSIS v3.5 clinical compliance
-          | Implemented end-to-end HIPAA-compliant infrastructure: AES-256-GCM encrypted at-rest storage in Supabase, JWT-secured auth with biometric re-authentication, encrypted on-device buffering for poor-connectivity scenarios, and durable PCR persistence before audio deletion
-          | Built production-grade resilience patterns across all third-party AI service integrations (AssemblyAI, Anthropic Claude): exponential-backoff retries, circuit breakers, graceful degradation, and cost-aware fallback routing (VAD-based alternatives when API quota exhausted)
-          | Validated architecture decisions through comprehensive stress-testing on real multi-speaker 45–120 minute field recordings, uncovering actual bottlenecks (transcript length, encryption performance at scale) and eliminating unnecessary complexity from the design    
-
+          - Owned mobile frontend and secure data pipeline development, translating EMT workflows and clinical requirements into reliable product functionality for high-stress environments.
+          - Architected an asynchronous AI documentation pipeline integrating AssemblyAI, Claude API, and NEMSIS v3.5 report generation, addressing timeout and context-window limitations on 45–120 minute field recordings.
+          - Implemented PHI encryption (AES-256-GCM), JWT authentication, PostgreSQL Row-Level Security, encrypted offline buffering, and organization-specific data retention controls.
+          - Validated system reliability through stress testing on long, multi-speaker recordings, implementing retry mechanisms, graceful degradation, and fallback strategies across third-party AI integrations.
+      
       - layout: right
         title: Software Engineer Intern
         sub_title: "<a href='https://www.cronwell.ai/' target='_blank'>Cronwell</a>"
         caption: Jul 2026 - Sep 2026
         quote: >
-          A Techstars-backed, SOC 2 Type II-certified AI procurement platform that helps mid-market manufacturers source smarter, manage POs, and scale without scaling headcount — with an AI agent that delivers insights through email and Microsoft Teams.
+          A Techstars-backed AI procurement SaaS platform helping manufacturers streamline sourcing, purchase orders, and supplier communication.
         description: |
-          - Ported an LLM-powered email classifier to a Spin/Wasm component on Akamai Functions, achieving ~1ms cold start and scale-to-zero, validated against a 100-email corpus, and integrated into the production email pipeline
-          - Built Sail, a from-scratch terminal coding agent on Mastra with a supervisor/read-only subagent architecture, tool-level access control, BM25 code search, three-tier memory, human-in-the-loop approval, and OpenTelemetry tracing
-          - Built email infrastructure and test tooling: a Cloudflare Email Worker (Maildrop) that parses, filters, and routes inbound mail to D1, plus a faker-driven fixture generator for classifier evaluation
-          - Shipped Cronwell SSO, an internal SAML 2.0 dashboard on Next.js 16 + better-auth against Microsoft Entra ID, with Outlook/Salesforce single sign-on and an embedded Outlook inbox via Microsoft Graph, deployed behind nginx + Let's Encrypt
+          - Owned end-to-end development across AI agents, distributed execution, serverless infrastructure, email automation, and enterprise authentication in a three-month startup internship.
+          - Ported an LLM-powered email classifier to WebAssembly on Akamai Functions, validated its behavior against a 100-email corpus, and integrated it into the production email pipeline.
+          - Built agent orchestration and distributed execution infrastructure using Mastra, Fastify, Redis/BullMQ, and OpenTelemetry; benchmarked 32 concurrent mock agent executions with zero failures and P99 handler latency of 3 ms.
+          - Shipped enterprise SSO and API integrations using Microsoft Entra ID, SAML 2.0, Microsoft Graph, Outlook, and Salesforce, connecting existing business applications through a unified interface.
+          - Developed email infrastructure and automated evaluation tooling using Cloudflare Workers, D1, and synthetic test data to support procurement automation workflows.
 
       - layout: three-col
         image: /assets/TROPHY.JPEG
@@ -163,28 +163,30 @@ content:
         sub_title: "<a href='https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/' target='_blank'>FIFA World Cup 2026</a>"
         caption: May 2026 - Jul 2026
         quote: >
-          Selected as Accreditation Operations Support for the FIFA World Cup 2026 in Philadelphia, applying engineering precision to manage high-volume credentialing with zero errors.
-          Coordinating complex logistics for global stakeholders under high pressure, drawing on three years of PM experience across international business environments.
-          Serving as a multilingual point of contact for international participants, ensuring seamless access control and world-class operations throughout the host city.
-          
+          Supported high-volume accreditation, credentialing, identity verification, and access control operations for the FIFA World Cup 2026 in Philadelphia.
+          Coordinated with international participants and cross-functional operational teams to resolve accreditation issues and facilitate efficient on-site workflows.
+          Served as a multilingual point of contact in a fast-paced, customer-facing environment requiring accuracy, adaptability, and clear communication.
+
       - layout: right
         title: Project Manager
         sub_title: "<a href='https://www.amerigoscientific.com/' target='_blank'>Amerigo Scientific</a>"
         caption: Jun 2023 - May 2025
         quote: >
-          A worldwide e-commerce and distribution company in biotech that connects global suppliers and clients. 
+          A global B2B biotechnology distributor and e-commerce company connecting pharmaceutical companies, research institutions, and laboratories with international manufacturers and suppliers.
         description: | # this will include new lines to allow paragraphs
-          - Directed business development, sales operations, and logistics, driving growth initiatives and improving operational efficiency
-          - Negotiated partnership agreements with 100+ global companies, contributing to 85% of total sales revenue
-          - Implemented email marketing automation with JavaScript and analyzed customer data using Python to optimize sales strategies
-          - Represented the company at major U.S. pharmaceutical and biotech conferences; trained staff on market trends and adapted strategies to industry developments
+          - Owned the end-to-end B2B technical sales cycle, including customer prospecting, technical discovery, solution recommendations, product demonstrations, POCs, commercial negotiations, and delivery coordination.
+          - Worked directly with pharmaceutical, biotechnology, and academic customers to understand experimental requirements, evaluate technical specifications, recommend laboratory instruments, and coordinate manufacturer-led product validation and trials.
+          - Negotiated partnerships with 100+ global organizations across North America, Europe, and Asia, contributing to 85% of annual sales revenue.
+          - Built and deployed marketing automation workflows using JavaScript and Python, leveraging customer and sales data to streamline outreach, optimize sales funnels, and improve pipeline efficiency.
+          - Coordinated cross-functional delivery across Engineering, Sales, Procurement, and Logistics, managing dependencies, resource allocation, and customer expectations while reporting progress and strategic recommendations to C-suite leadership.
+          - Represented the company at major U.S. pharmaceutical and biotechnology conferences, conducted on-site customer visits, identified new business opportunities, and translated market insights into product and commercial strategies.
 
       - layout: right
         title: Clinical Research Coordinator
         sub_title: "<a href='https://www.kobrienlab.com/' target='_blank'>Cornell University, O'Brien Lab</a>"
         caption: Dec 2022 - Jun 2023
         quote: >
-          We help characterize the nutritional, genetic and hormonal determinants of mineral metabolism on maternal and child health.
+          Supported clinical research programs investigating the nutritional, genetic, and hormonal determinants of maternal and child health.
         description: | # this will include new lines to allow paragraphs
           - Initiated role through onsite internship (Jun – Aug 2022) and was invited to return as a part-time remote coordinator to continue supporting clinical studies
           - Recruited, screened, and retained human subjects, ensuring compliance with clinical research protocols and IRB requirements
@@ -199,10 +201,20 @@ content:
         quote: >
           A global independent market leader in genomics, clinical studies and BioPharma Contract Development and Manufacturing
         description: | # this will include new lines to allow paragraphs
-          - Trained in Laboratory Information Management Systems (LIMS), Electronic Laboratory Notebooks (ELN), and Standard Operating Procedures (SOPs)
-          - Performed client sample testing and assay development in a BSL-2 environment, adhering to cGMP/GLP and USP guidelines.
-          - Operated, calibrated, and maintained HPLC, CE, osmometer, turbidimeter, and UV-Vis spectrophotometer
-          - Presented assay development progress and sample analysis results to senior management, aligning tasks with departmental goals
+          - Performed client sample testing and assay development in a BSL-2 laboratory under cGMP, GLP, and USP standards.
+          - Collaborated with project managers and scientific teams to deliver accurate analytical results within client-defined timelines.
+          - Utilized LIMS, electronic laboratory notebooks, and analytical instrumentation to maintain data integrity, traceability, and quality standards.
+
+      - layout: right
+        title: Markeing Coordinator
+        sub_title: "<a href='https://www.easytransferglobal.com/' target='_blank'>EasyTransfer</a>"
+        caption: Mar 2021 - Jan 2022
+        quote: >
+          A global independent market leader in genomics, clinical studies and BioPharma Contract Development and Manufacturing
+        description: | # this will include new lines to allow paragraphs
+          - Led a five-member team in launching EasyTransfer's U.S. East Coast market from the ground up, establishing its initial regional customer base.
+          - Drove early market development, customer acquisition, outreach, and relationship building, laying the foundation for subsequent regional expansion.
+          - Gained firsthand experience in zero-to-one go-to-market execution within an early-stage fintech startup.
 
   - title: Projects
     layout: list
