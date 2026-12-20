@@ -65,6 +65,9 @@
   background: #d19a66;
 }
 
+.section-nav__link--personal:not([aria-current='location']) .section-nav__label { color: #a675dc; }
+.section-nav__link--personal:not([aria-current='location']) .section-nav__tick { background: #a675dc; }
+
 .section-nav__link:focus-visible { outline: 2px solid #61afef; outline-offset: -2px; }
 
 @media (max-width: 767px) {
@@ -127,12 +130,15 @@ h1::after {
               box-shadow 0.5s ease;
 }
 
-.profile-img:hover {
-  box-shadow: 0 0 30px rgba(198, 120, 221, 0.6),
-              0 0 60px rgba(198, 120, 221, 0.4),
-              0 0 100px rgba(198, 120, 221, 0.2),
+.profile-img:hover,
+.profile-img:focus-visible {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.6),
+              0 0 60px rgba(255, 255, 255, 0.35),
+              0 0 100px rgba(255, 255, 255, 0.18),
               inset 0 0 20px #636161;
 }
+
+.profile-img:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 // ========== Header Refinements ==========
 
@@ -722,90 +728,117 @@ table th {
   }
 }
 
-// ========== Resume Download Menu ==========
-
+// ========== Resume menu and floating project links ==========
 .resume-menu {
-  position: relative;
-  display: table;
-  margin: 18px 0 0;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 200;
   text-align: left;
 }
 
 .resume-menu .resume-trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 10px 16px;
-  color: #21252b;
-  background: #d19a66;
-  border: 1px solid #d19a66;
-  border-radius: 8px;
+  min-height: 47px;
+  padding: 0 18px;
+  border: 2px solid #f5f5f5;
+  border-radius: 36px;
+  outline: 2px solid #1683ef;
+  outline-offset: 2px;
+  background: #a675dc;
+  color: white;
   cursor: pointer;
-  font: 600 1.5rem 'Outfit', sans-serif;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-
-  &:hover, &[aria-expanded='true'] {
-    background: #e2ad7a;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(209, 154, 102, 0.3);
-  }
-  &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  font: 600 1.46rem 'Outfit', sans-serif;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
 }
-
-button.resume-trigger > .resume-label {
-  color: #21252b;
-  font: inherit;
-}
-
-.resume-trigger > i { color: #21252b; font-size: 1.5rem; }
-.resume-chevron {
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid #21252b;
-  border-bottom: 2px solid #21252b;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.2s ease;
-}
-.resume-trigger[aria-expanded='true'] .resume-chevron { transform: translateY(2px) rotate(225deg); }
-
+.resume-menu .resume-trigger span, .resume-menu .resume-trigger i { color: white; font-size: 1.46rem; }
+.resume-menu .resume-open-icon { display: none; }
+.resume-menu .resume-trigger[aria-expanded='true'] .resume-open-icon { display: inline-block; }
+.resume-menu .resume-trigger[aria-expanded='true'] .resume-closed-icon { display: none; }
+.resume-menu .resume-trigger:focus-visible { outline: 3px solid #61afef; outline-offset: 4px; }
 .resume-options {
   position: absolute;
-  z-index: 100;
-  top: calc(100% + 8px);
+  right: 0;
+  bottom: calc(100% + 14px);
+  width: 272px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.resume-options[hidden] { display: none; }
+.resume-options .resume-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 63px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #17191c;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.resume-options .resume-card:last-child { margin-bottom: 0; }
+.resume-options .resume-card:hover, .resume-options .resume-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+  outline: 2px solid #1683ef;
+  outline-offset: 2px;
+}
+.resume-card--sde { background: #e3e6fc; }
+.resume-card--gtm { background: #d8efdd; }
+.resume-card--tpm { background: #fce5b9; }
+.resume-card i { color: #17191c; font-size: 1.46rem; }
+.resume-card i:last-child { margin-left: auto; font-size: 1.13rem; }
+.resume-card__text { display: flex; flex-direction: column; gap: 3px; }
+.resume-card__text strong { color: #17191c; font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.resume-card__text small { color: #62676a; font-size: 1.13rem; line-height: 1.25; }
+
+.project-ball {
+  position: fixed;
+  z-index: 90;
+  top: 0;
   left: 0;
-  width: max-content;
-  min-width: 100%;
-  max-width: calc(100vw - 30px);
-  overflow: hidden;
-  background: #282c34;
-  border: 1px solid #d19a66;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-
-  a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 16px;
-    color: #e5c07b;
-    font-size: 1.4rem;
-    font-weight: 500;
-    text-decoration: none;
-    + a { border-top: 1px solid #3e4451; }
-    &:hover, &:focus-visible { color: #fff; background: #3e4451; outline: none; }
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: transparent;
 }
-
+.project-ball i { font-size: 1.6rem; }
+.project-ball--penncloud i { color: #61afef; }
+.project-ball--sail i { color: #a675dc; }
+.project-ball--branch-barber i { color: #98c379; }
+.project-ball--mosh-synapse i { color: #e599b8; }
+.project-ball--neuroproxy i { color: #e5c07b; }
+.project-ball--vellum i { color: #528bff; }
+.project-ball:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.project-ball__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #21252b;
+  color: #fff;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.project-ball:not(.project-ball--dismissed):hover .project-ball__label,
+.project-ball:not(.project-ball--dismissed):focus-visible .project-ball__label { opacity: 1; }
 @media (max-width: 767px) {
-  .resume-menu { margin: 18px auto 0; }
-  .resume-options { left: 50%; transform: translateX(-50%); }
+  .resume-menu { right: 16px; bottom: 16px; }
+  .resume-menu .resume-trigger { min-height: 44px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .resume-trigger, .resume-chevron { transition: none; }
-  .resume-menu .resume-trigger:hover { transform: none; }
+  .resume-options .resume-card { transition: none; }
+  .resume-options .resume-card:hover { transform: none; }
 }
 
 // ========== Scroll-triggered Reveal ==========

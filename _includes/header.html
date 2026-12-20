@@ -9,14 +9,13 @@
       </span>
       <div class="resume-menu no-print">
         <button class="resume-trigger" type="button" aria-expanded="false" aria-controls="resume-options">
-          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-          <span class="resume-label">Download Resume</span>
-          <span class="resume-chevron" aria-hidden="true"></span>
+          <i class="fa-regular fa-file-lines resume-closed-icon" aria-hidden="true"></i><i class="fa-solid fa-xmark resume-open-icon" aria-hidden="true"></i>
+          <span>Résumés</span>
         </button>
         <div class="resume-options" id="resume-options" hidden>
-          <a href="{{ site.resume_sde_url | relative_url }}" download>Software Engineering</a>
-          <a href="{{ site.resume_gtm_url | relative_url }}" download>Technical GTM</a>
-          <a href="{{ site.resume_tpm_url | relative_url }}" download>Technical Product / Program</a>
+          <a class="resume-card resume-card--sde" href="{{ site.resume_sde_url | relative_url }}" download><i class="fa-solid fa-code" aria-hidden="true"></i><span class="resume-card__text"><strong>Software Engineering</strong><small>SDE · AI Engineering</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+          <a class="resume-card resume-card--gtm" href="{{ site.resume_gtm_url | relative_url }}" download><i class="fa-solid fa-rocket" aria-hidden="true"></i><span class="resume-card__text"><strong>Solutions &amp; GTM</strong><small>FDE · Solutions Engineering</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+          <a class="resume-card resume-card--tpm" href="{{ site.resume_tpm_url | relative_url }}" download><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span class="resume-card__text"><strong>Product &amp; Program</strong><small>PM · TPM</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -57,4 +56,12 @@
       {%- endif -%}
     </div>
   </div>
+</div>
+<div class="project-balls no-print" aria-label="Featured project links">
+  {% for section in site.content %}{% if section.title == 'Projects' %}{% for item in section.content %}
+    {% if item.title == 'PennCloud' or item.title == 'Sail' or item.title == 'Branch Barber' or item.title == 'MOSH Synapse' or item.title == 'NeuroProxy' or item.title == 'Vellum' %}
+      {% assign project_link = item.additional_links | first %}
+      <a class="project-ball project-ball--{{ item.title | slugify }}" href="{{ project_link.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.title | escape }} on GitHub"><i class="{{ project_link.icon | escape }}" aria-hidden="true"></i><span class="project-ball__label">{{ item.title | escape }}</span></a>
+    {% endif %}
+  {% endfor %}{% endif %}{% endfor %}
 </div>

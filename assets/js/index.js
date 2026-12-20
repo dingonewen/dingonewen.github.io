@@ -31,6 +31,41 @@
   update();
 }());
 
+// Floating project links bounce inside the viewport and pause for interaction.
+(function () {
+  var balls = Array.from(document.querySelectorAll('.project-ball'));
+  if (!balls.length) return;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  balls.forEach(function (ball) {
+    ball.addEventListener('click', function () { ball.classList.add('project-ball--dismissed'); });
+    ball.addEventListener('pointerleave', function () { ball.classList.remove('project-ball--dismissed'); });
+    ball.addEventListener('focus', function () { ball.classList.remove('project-ball--dismissed'); });
+  });
+  var states = balls.map(function (ball, index) {
+    return { el: ball, x: 24 + index * 52, y: 100 + index * 48,
+      vx: (index % 2 ? -1 : 1) * (20 + index * 3), vy: (index % 2 ? 1 : -1) * (16 + index * 2) };
+  });
+  var previous;
+
+  function frame(time) {
+    var delta = previous === undefined ? 0 : Math.min((time - previous) / 1000, 0.05);
+    previous = time;
+    states.forEach(function (state) {
+      var maxX = Math.max(0, window.innerWidth - state.el.offsetWidth);
+      var maxY = Math.max(0, window.innerHeight - state.el.offsetHeight);
+      if (!reducedMotion.matches && !state.el.matches(':hover, :focus-visible')) {
+        state.x += state.vx * delta;
+        state.y += state.vy * delta;
+      }
+      if (state.x < 0 || state.x > maxX) { state.vx *= -1; state.x = Math.max(0, Math.min(maxX, state.x)); }
+      if (state.y < 0 || state.y > maxY) { state.vy *= -1; state.y = Math.max(0, Math.min(maxY, state.y)); }
+      state.el.style.transform = 'translate(' + state.x + 'px, ' + state.y + 'px)';
+    });
+    window.requestAnimationFrame(frame);
+  }
+  window.requestAnimationFrame(frame);
+}());
+
 // Resume menu — works with pointer, keyboard, and assistive technology.
 (function () {
   var menu = document.querySelector('.resume-menu');
@@ -44,10 +79,18 @@
     options.hidden = true;
   }
 
+  function openMenu() {
+    trigger.setAttribute('aria-expanded', 'true');
+    options.hidden = false;
+  }
+
   trigger.addEventListener('click', function () {
-    var willOpen = trigger.getAttribute('aria-expanded') !== 'true';
-    trigger.setAttribute('aria-expanded', String(willOpen));
-    options.hidden = !willOpen;
+    if (trigger.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
+  });
+
+  menu.addEventListener('focusout', function (event) {
+    if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) closeMenu();
   });
 
   document.addEventListener('click', function (event) {

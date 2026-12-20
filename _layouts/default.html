@@ -8,11 +8,11 @@
   {%- include header.html -%}
 
   <nav class="section-nav no-print" aria-label="Page sections">
-    <a href="#{{ site.about_title | default: 'About Me' | slugify }}" class="section-nav__link">
+    <a href="#{{ site.about_title | default: 'About Me' | slugify }}" class="section-nav__link section-nav__link--personal">
       <span class="section-nav__label">{{ site.about_title | default: 'About Me' }}</span><span class="section-nav__tick" aria-hidden="true"></span>
     </a>
     {% for section in site.content %}
-      <a href="#{{ section.title | slugify }}" class="section-nav__link">
+      <a href="#{{ section.title | slugify }}" class="section-nav__link{% if section.title == 'More About Me' %} section-nav__link--personal{% endif %}">
         <span class="section-nav__label">{{ section.title }}</span><span class="section-nav__tick" aria-hidden="true"></span>
       </a>
     {% endfor %}
