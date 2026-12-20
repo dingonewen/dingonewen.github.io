@@ -215,9 +215,12 @@ content:
     layout: list
     content:
 
-      - layout: left
+      - layout: three-col-right
         border: weak
         title: PennCloud
+        quote_above_image: true
+        project_image: /assets/PennCloud_architecture.jpg
+        project_image_alt: PennCloud architecture showing the load balancer, application frontends, replicated key-value store, coordinator, and mail services
         link: https://github.com/dingonewen/penncloud-private
         link_text: Email me for access to the private repo :)
         additional_links:
@@ -232,9 +235,11 @@ content:
           - Integrated **streaming uploads** and **downloads** for files up to **500 MiB** using **4 MiB chunks**, with persistent upload records, renewable leases, and resumable cleanup for interrupted transfers.
           - Built inbound and outbound **SMTP** with MIME parsing, DNS MX lookup, multi-recipient delivery, server failover, and explicit reporting of partial and unconfirmed deliveries.
  
-      - layout: left
+      - layout: three-col-right
         border: weak
         title: NeuroProxy
+        project_image: /assets/NeuroProxy-process.jpg
+        project_image_alt: NeuroProxy interface showing conversation analysis, a cognitive action graph, recall, and message delegation
         link: https://neuroproxy-demo.dingonewen.dev/
         link_text: Live Demo
         additional_links:
@@ -266,8 +271,11 @@ content:
           - Multi-turn tool-calling loop with **6 tools** across **24 tool calls per agent**; dual mock/real LLM modes supporting Anthropic, DeepSeek, OpenAI, and Groq via automatic API format detection.
           - **OpenTelemetry tracing** with per-turn and per-tool spans exported as standard **OTLP JSON**; handler latency **avg 2ms (P99 3ms)** on Akamai, excluding full LLM response latency; Wasm cold-start invisible at the HTTP layer.
 
-      - layout: left
+      - layout: three-col-right
         title: Sail
+        quote_above_image: true
+        project_image: /assets/sail.jpg
+        project_image_alt: Sail terminal showing the five-package build and coding agent interface
         link: https://github.com/dingonewen/sail
         link_text: Terminal Coding Agent
         additional_links:
