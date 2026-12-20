@@ -57,8 +57,13 @@
         state.x += state.vx * delta;
         state.y += state.vy * delta;
       }
-      if (state.x < 0 || state.x > maxX) { state.vx *= -1; state.x = Math.max(0, Math.min(maxX, state.x)); }
-      if (state.y < 0 || state.y > maxY) { state.vy *= -1; state.y = Math.max(0, Math.min(maxY, state.y)); }
+      var bounced = false;
+      if (state.x < 0 || state.x > maxX) { state.vx *= -1; state.x = Math.max(0, Math.min(maxX, state.x)); bounced = true; }
+      if (state.y < 0 || state.y > maxY) { state.vy *= -1; state.y = Math.max(0, Math.min(maxY, state.y)); bounced = true; }
+      if (bounced && !reducedMotion.matches) {
+        var icon = state.el.querySelector('i');
+        if (icon) { icon.classList.remove('project-ball-icon--bounce'); void icon.offsetWidth; icon.classList.add('project-ball-icon--bounce'); }
+      }
       state.el.style.transform = 'translate(' + state.x + 'px, ' + state.y + 'px)';
     });
     window.requestAnimationFrame(frame);
@@ -73,15 +78,33 @@
 
   var trigger = menu.querySelector('.resume-trigger');
   var options = menu.querySelector('.resume-options');
+  var anchor = document.querySelector('.resume-printer-anchor');
+
+  function updateDock() {
+    if (anchor) menu.classList.toggle('resume-menu--docked', anchor.getBoundingClientRect().bottom < 0);
+  }
+  window.addEventListener('scroll', updateDock, { passive: true });
+  window.addEventListener('resize', updateDock);
+  updateDock();
 
   function closeMenu() {
     trigger.setAttribute('aria-expanded', 'false');
-    options.hidden = true;
+    trigger.setAttribute('aria-label', 'Print résumé options');
+    options.setAttribute('aria-hidden', 'true');
+    options.setAttribute('inert', '');
+    menu.classList.remove('is-printing');
+    menu.classList.remove('is-open');
   }
 
   function openMenu() {
     trigger.setAttribute('aria-expanded', 'true');
-    options.hidden = false;
+    trigger.setAttribute('aria-label', 'Retract résumé options');
+    options.removeAttribute('aria-hidden');
+    options.removeAttribute('inert');
+    menu.classList.add('is-open');
+    menu.classList.remove('is-printing');
+    void menu.offsetWidth;
+    menu.classList.add('is-printing');
   }
 
   trigger.addEventListener('click', function () {
@@ -196,7 +219,7 @@
     });
   });
 
-  var profile = document.querySelector('.profile-img');
+  var profile = document.querySelector('.profile-character');
   if (profile) {
     profile.addEventListener('mousemove', function (e) {
       var r = profile.getBoundingClientRect();
