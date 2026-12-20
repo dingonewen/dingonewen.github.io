@@ -708,10 +708,6 @@ table th {
   align-items: center;
   gap: 7px;
   margin-top: 8px;
-  padding: 4px 12px 4px 8px;
-  background-color: rgba(152, 195, 121, 0.12);
-  border: 1px solid rgba(152, 195, 121, 0.35);
-  border-radius: 20px;
   font-family: 'Consolas', monospace;
   font-size: 1.1rem;
   color: #98c379;
@@ -728,15 +724,11 @@ table th {
 }
 
 @keyframes statusPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(152, 195, 121, 0.7);
-    opacity: 1;
-  }
-  50% {
-    box-shadow: 0 0 0 5px rgba(152, 195, 121, 0);
-    opacity: 0.85;
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(152, 195, 121, .7); opacity: 1; }
+  50% { box-shadow: 0 0 0 5px rgba(152, 195, 121, 0); opacity: .85; }
 }
+
+@media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
 
 // ========== Thermal r?sum? printer ==========
 .resume-printer-anchor {
